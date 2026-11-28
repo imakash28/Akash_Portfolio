@@ -3,7 +3,8 @@ import { FaBolt } from 'react-icons/fa';
 import { useScene, STATUS_COLOR } from './scene';
 import { SceneLayer } from './SceneParts';
 
-// Career break: recharging (recovery) alongside a BFS traversal of a binary tree (DSA study).
+// Health recovery & upskilling: energy recharging alongside a BFS traversal of a binary tree (DSA study),
+// ending with the Adobe interview cleared.
 const NODES = [
   [110, 20], [55, 70], [165, 70], [28, 125], [82, 125], [138, 125], [192, 125],
 ];
@@ -20,22 +21,25 @@ const CareerBreakScene = () => {
   return (
     <SceneLayer sceneRef={ref} running={running}>
       <div className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-10">
-        <svg viewBox="0 0 220 150" className="w-48 h-auto">
-          {EDGES.map(([a, b]) => (
-            <line
-              key={`${a}-${b}`}
-              x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]}
-              stroke={visited > b ? STATUS_COLOR.success : STATUS_COLOR.pending}
-              strokeWidth="3"
-            />
-          ))}
-          {NODES.map(([x, y], i) => (
-            <g key={i}>
-              {visited === i + 1 && <circle cx={x} cy={y} r="17" fill="none" stroke={STATUS_COLOR.running} strokeWidth="3" strokeDasharray="8 6" className="xp-spin" />}
-              <circle cx={x} cy={y} r="11" fill={visited > i ? STATUS_COLOR.success : STATUS_COLOR.pending} />
-            </g>
-          ))}
-        </svg>
+        <div className="flex flex-col items-center gap-2">
+          <svg viewBox="0 0 220 150" className="w-48 h-auto">
+            {EDGES.map(([a, b]) => (
+              <line
+                key={`${a}-${b}`}
+                x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]}
+                stroke={visited > b ? STATUS_COLOR.success : STATUS_COLOR.pending}
+                strokeWidth="3"
+              />
+            ))}
+            {NODES.map(([x, y], i) => (
+              <g key={i}>
+                {visited === i + 1 && <circle cx={x} cy={y} r="17" fill="none" stroke={STATUS_COLOR.running} strokeWidth="3" strokeDasharray="8 6" className="xp-spin" />}
+                <circle cx={x} cy={y} r="11" fill={visited > i ? STATUS_COLOR.success : STATUS_COLOR.pending} />
+              </g>
+            ))}
+          </svg>
+            <span className="font-mono text-xs font-semibold">DSA · Design Patterns</span>
+        </div>
 
         <div className="flex flex-col items-center gap-2">
           <div className="relative flex items-center">
@@ -48,7 +52,9 @@ const CareerBreakScene = () => {
             </div>
             <div className="h-6 w-2 rounded-r bg-current" />
           </div>
-          <span className="font-mono text-xs font-semibold">{charge >= 1 ? 'Recharged → Adobe' : 'Recharging…'}</span>
+          <span className="font-mono text-xs font-semibold">
+            {charge >= 1 ? '✓ Interview cleared → Adobe' : 'Recovering & upskilling…'}
+          </span>
         </div>
       </div>
     </SceneLayer>

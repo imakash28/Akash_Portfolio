@@ -29,8 +29,8 @@ export const experience = [
     ],
   },
   {
-    title: 'Career Break & Upskilling',
-    company: 'Health Recovery',
+    title: 'Health Recovery & Upskilling',
+    company: 'Data Structures · Algorithms · Design Patterns',
     companyLink: null,
     logo: null,
     startDate: '2024-11',
@@ -40,11 +40,10 @@ export const experience = [
     scene: 'career-break',
     summary: null,
     bullets: [
-      'Took time off for health recovery and returned to full-time work in June 2025.',
-      'Studied Data Structures & Algorithms and Design Patterns during the break.',
-      "Cleared Adobe's interview process and joined as Software Engineer I.",
+      'Studied Data Structures & Algorithms and Design Patterns in Java, strengthening problem-solving and system-design fundamentals.',
+      "Cleared Adobe's interview process and joined as Software Engineer I in June 2025.",
     ],
-    skills: ['Data Structures & Algorithms', 'Design Patterns'],
+    skills: ['Java', 'Data Structures & Algorithms', 'Design Patterns'],
   },
   {
     title: 'Junior Cloud Engineer',
@@ -74,7 +73,7 @@ export const experience = [
     ],
   },
   {
-    title: 'Online Internships & Upskilling (Unpaid)',
+    title: 'Online Internships & Upskilling',
     company: 'Java · Spring Boot · DSA',
     companyLink: null,
     logo: null,

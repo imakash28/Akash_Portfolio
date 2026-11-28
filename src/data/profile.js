@@ -1,14 +1,17 @@
 export const profile = {
   name: 'Akash Maurya',
   titles: [
-    'Software Engineer I',
+    'Software Engineer',
+    'Java Backend Developer',
+    'Microservices Engineer',
+    'CI/CD & Build Automation',
   ],
   bio: [
-    "Software engineer with hands-on experience across both backend development and DevOps/release engineering. I currently work in release engineering at Adobe, where I help build and stabilize the internal CI/CD framework (\"RESS\") that builds, signs, and publishes Creative Cloud Desktop and related products.",
-    "Before that, I built scalable REST APIs and microservices in Java and Spring Boot at Matilda Cloud, for an AI-powered multi-cloud optimization platform covering asset management, automated scheduling, and cost-metrics reporting.",
-    "I enjoy the intersection of writing clean, testable backend code and making sure it ships reliably — automating away manual release steps, reducing build times, and making pipelines self-service so product teams aren't blocked waiting on release engineering for routine requests.",
+    "Software Engineer with about 3 years of experience as a Java Backend Developer and DevOps / Build & Release Engineer. I currently work as a Software Engineer I in Build & Release Engineering at Adobe, where I develop and maintain pipelines on \"RESS\" — Adobe's shared Jenkins + Grunt release framework that builds, signs, packages, and publishes Creative Cloud Desktop and other products — optimize build performance, and build self-service release tooling.",
+    "Before that, I built Spring Boot microservices and REST APIs at Matilda Cloud for an AI-powered multi-cloud platform covering asset management (CMDB), dynamic job scheduling, and cost/usage reporting across AWS, Azure, and OCI, along with event-driven client microservices using Spring Cloud, Kafka, and WebSocket.",
+    "I enjoy the intersection of writing clean, testable backend code and making sure it ships reliably — like cutting a core Adobe build's delivery time by about 82% (3h 45m to 40m) and turning manual, ticket-driven release requests into self-service. I work well in Agile teams and am open to Backend Engineer, Platform, and DevOps roles.",
   ],
-  image: '/akash_profile.jpg',
+  image: '/Akash_Maurya_Photo.jpg',
   resumeUrl: '/Akash_Maurya_Resume.pdf',
   social: {
     email: 'maurya.akm99@gmail.com',

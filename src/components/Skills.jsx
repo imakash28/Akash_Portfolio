@@ -65,7 +65,7 @@ const Skills = ({ skills }) => {
                 {category.items.map((skill, skillIndex) => (
                   <motion.div
                     key={skill.name}
-                    className="group relative"
+                    className="group relative flex flex-col items-center"
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -73,7 +73,7 @@ const Skills = ({ skills }) => {
                     whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <div className="relative">
+                    <div className="relative w-16 flex-shrink-0">
                       {/* Glow effect on hover */}
                       <motion.div
                         className="absolute inset-0 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -95,7 +95,7 @@ const Skills = ({ skills }) => {
                     </div>
 
                     <motion.span
-                      className="block text-center text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-300 mt-2"
+                      className="block w-full text-center text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-300 mt-2"
                       whileHover={{ y: -2 }}
                     >
                       {skill.name}

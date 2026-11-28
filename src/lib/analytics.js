@@ -8,4 +8,4 @@ function track(eventName, params = {}) {
 export const trackResumeDownload = (source) => track('resume_download', { source });
 export const trackGithubClick = (source) => track('github_click', { source });
 export const trackLinkedinClick = (source) => track('linkedin_click', { source });
-export const trackContactSubmit = (email) => track('contact_submit', { email });
+export const trackContactSubmit = (reason) => track('contact_submit', { reason });

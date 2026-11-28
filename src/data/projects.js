@@ -1,5 +1,20 @@
 export const projects = [
   {
+    title: 'Food Delivery Platform',
+    period: null,
+    bullets: [
+      'An event-driven food delivery platform connecting restaurants, delivery agents, and customers, with payment-gateway integration for online orders.',
+      'Apache Kafka streams real-time delivery-agent location updates to power live order tracking.',
+      'RabbitMQ topic exchanges with routing keys process order events asynchronously, decoupling order handling from the services that react to it.',
+      'Combines event streaming (Kafka) and reliable async messaging (RabbitMQ) in one system — the same patterns behind high-throughput, low-latency delivery and ride-hailing apps.',
+    ],
+    links: {
+      code: 'https://github.com/imakash28',
+      demo: null,
+    },
+    tags: ['Java', 'Spring Boot', 'Apache Kafka', 'RabbitMQ', 'Event-Driven Architecture', 'Payment Gateway'],
+  },
+  {
     title: 'Real-Time Location Streaming with Kafka',
     period: '2024',
     bullets: [

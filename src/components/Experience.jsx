@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { formatPeriod, formatDuration } from '../lib/dateUtils';
+import ExperienceBackdrop from './experience/ExperienceBackdrop';
 
 const Experience = ({ experience }) => {
   return (
@@ -24,7 +25,13 @@ const Experience = ({ experience }) => {
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
-          />
+          >
+            {/* Journey pulse: travels from the earliest entry (bottom) up to the current role */}
+            <span
+              aria-hidden="true"
+              className="xp-journey absolute left-1/2 -translate-x-1/2 h-16 w-1.5 rounded-full bg-gradient-to-t from-transparent via-primary to-white shadow-[0_0_12px_hsl(var(--primary))]"
+            />
+          </motion.div>
 
           <div className="space-y-10">
             {experience.map((exp, index) => (
@@ -43,9 +50,15 @@ const Experience = ({ experience }) => {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 + 0.2 }}
                   whileHover={{ scale: 1.2 }}
-                />
+                >
+                  {!exp.endDate && (
+                    <span aria-hidden="true" className="absolute inset-0 rounded-full bg-primary animate-ping motion-reduce:animate-none" />
+                  )}
+                </motion.div>
 
-                <motion.div className="rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm p-6 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+                <motion.div className="relative isolate overflow-hidden rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm p-6 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+                  <ExperienceBackdrop scene={exp.scene} />
+                  <div className="relative z-10 [text-shadow:0_0_2px_hsl(var(--card)),0_0_8px_hsl(var(--card))]">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                     <div className="flex items-center gap-3">
                       {exp.logo && (
@@ -57,7 +70,7 @@ const Experience = ({ experience }) => {
                         />
                       )}
                       <div>
-                        <h3 className="text-lg font-semibold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                        <h3 className="text-lg font-semibold [text-shadow:none] bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
                           {exp.title}
                         </h3>
                         <p className="text-sm text-primary font-medium">
@@ -118,6 +131,7 @@ const Experience = ({ experience }) => {
                       ))}
                     </div>
                   )}
+                  </div>
                 </motion.div>
               </motion.div>
             ))}

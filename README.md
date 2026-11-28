@@ -20,8 +20,8 @@ Without that, those two cards will just show "temporarily unavailable" locally �
 
 ## 2. Add your real photo and resume
 
-- Your photo lives at `public/akash_profile.jpg`, referenced via `image: '/akash_profile.jpg'` in `src/data/profile.js` — replace the file (keep the same name) or update both to change it.
-- Drop your resume PDF at `public/Akash_Maurya_Resume.pdf` (matches the path already set in `src/data/profile.js`).
+- Your photo lives at `public/Akash_Maurya_Photo.jpg` (1024×1024), referenced via `image: '/Akash_Maurya_Photo.jpg'` in `src/data/profile.js` — replace the file (keep the same name) or update both to change it.
+- Your resume PDF lives at `public/Akash_Maurya_Resume.pdf` (built in Overleaf/LaTeX; matches the path set in `src/data/profile.js`). Replace it with a new export using the same file name.
 
 ## 3. Content editing without redeploying (Sanity CMS)
 
@@ -58,7 +58,17 @@ Follow the prompts (link to a new project, accept the defaults — Vite is auto-
 
 ## 5. Environment variables on Vercel
 
-In the Vercel project dashboard → Settings → Environment Variables, set the same variables from `.env` (`VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET`, and the coding-profile usernames if you ever change handles).
+In the Vercel project dashboard → Settings → Environment Variables, set the same variables from `.env` (`VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET`, `VITE_WEB3FORMS_ACCESS_KEY`, and the coding-profile usernames if you ever change handles). Redeploy after changing them — `VITE_*` values are baked in at build time.
+
+## Contact form (Web3Forms)
+
+The Contact section posts to [Web3Forms](https://web3forms.com) (free: 250 submissions/month, no backend). Each submission arrives by email with the visitor's name, email, optional phone, reason, and message; **Reply-To is set to the visitor**, so hitting Reply in Gmail answers them directly. Your own phone number is never shown on the site.
+
+1. Go to https://web3forms.com, enter the inbox that should receive messages, and copy the access key emailed to you.
+2. Put it in `.env` as `VITE_WEB3FORMS_ACCESS_KEY=...` (local) and in Vercel's Environment Variables (production), then redeploy.
+3. In the Web3Forms dashboard, optionally restrict the key to your site's domain.
+
+Without the key, the form shows a message asking visitors to email you instead. A hidden honeypot field filters basic spam bots.
 
 ## Notes on the coding-profile integrations
 

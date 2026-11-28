@@ -36,9 +36,11 @@ const Projects = ({ projects }) => {
                   <h3 className="text-xl font-semibold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
                     {proj.title}
                   </h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    <strong>Period:</strong> {proj.period}
-                  </p>
+                  {proj.period && (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      <strong>Period:</strong> {proj.period}
+                    </p>
+                  )}
                 </div>
                 <Dialog.Root>
                   <Dialog.Trigger asChild>
@@ -51,9 +53,13 @@ const Projects = ({ projects }) => {
                   </Dialog.Trigger>
                   <Dialog.Portal>
                     <Dialog.Overlay className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40" />
-                    <Dialog.Content className="fixed left-1/2 top-1/2 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border/50 bg-card/95 backdrop-blur-md p-6 shadow-2xl z-50 focus:outline-none">
+                    <Dialog.Content
+                      {...(!proj.period && { 'aria-describedby': undefined })}
+                      className="fixed left-1/2 top-1/2 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border/50 bg-card/95 backdrop-blur-md p-6 shadow-2xl z-50 focus:outline-none">
                       <Dialog.Title className="text-lg font-semibold">{proj.title}</Dialog.Title>
-                      <Dialog.Description className="text-sm text-muted-foreground mt-1">{proj.period}</Dialog.Description>
+                      {proj.period && (
+                        <Dialog.Description className="text-sm text-muted-foreground mt-1">{proj.period}</Dialog.Description>
+                      )}
                       <ul className="mt-4 list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                         {proj.bullets.map((b, i) => (
                           <li key={i}>{b}</li>

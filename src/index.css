@@ -75,3 +75,54 @@ body {
 .typed-cursor {
   color: hsl(var(--primary));
 }
+
+/* ---- Experience background scenes (src/components/experience) ---- */
+@keyframes xp-spin {
+  to { transform: rotate(360deg); }
+}
+.xp-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xp-spin 1.2s linear infinite;
+}
+.xp-spin-slow {
+  animation: xp-spin 24s linear infinite;
+}
+@keyframes xp-flow {
+  to { stroke-dashoffset: -36; }
+}
+.xp-flow {
+  animation: xp-flow 0.8s linear infinite;
+}
+@keyframes xp-pod {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  40%, 70% { opacity: 1; transform: scale(1); }
+}
+.xp-pod {
+  animation: xp-pod 4s ease-in-out infinite;
+}
+@keyframes xp-caret {
+  50% { opacity: 0; }
+}
+.xp-caret {
+  animation: xp-caret 1s steps(1) infinite;
+}
+@keyframes xp-journey {
+  0% { top: 100%; opacity: 0; }
+  10%, 85% { opacity: 1; }
+  100% { top: -4rem; opacity: 0; }
+}
+.xp-journey {
+  animation: xp-journey 7s ease-in-out infinite;
+}
+.xp-paused,
+.xp-paused * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-scene *,
+  .xp-journey {
+    animation: none !important;
+    transition: none !important;
+  }
+}

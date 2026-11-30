@@ -119,6 +119,14 @@ const Experience = ({ experience }) => {
                     ))}
                   </ul>
 
+                  {exp.priorNote && (
+                    <p className="mt-4 rounded-md border border-dashed border-border/70 bg-muted/20 px-3 py-2 text-xs text-muted-foreground leading-relaxed">
+                      <span className="font-semibold text-foreground/80">{exp.priorNote.label}</span>{' '}
+                      <span className="whitespace-nowrap">({formatPeriod(exp.priorNote.startDate, exp.priorNote.endDate)})</span>:{' '}
+                      {exp.priorNote.text}
+                    </p>
+                  )}
+
                   {exp.skills?.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-border/50">
                       {exp.skills.map((skill, i) => (
